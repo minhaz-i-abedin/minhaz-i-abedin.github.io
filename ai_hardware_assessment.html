@@ -172,6 +172,24 @@ canvas{display:block;width:100%;max-width:100%}
 .tokens span{display:inline-block;animation:pop .3s ease;margin-right:4px;padding:0 6px;background:var(--paper);border:1px solid var(--accent-light);color:var(--accent)}
 .sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px;font-size:.88rem;color:#3d3830}
 ul.note li{margin:6px 0}
+.gen{margin:16px 0 6px;border:1px solid var(--navy);background:#faf8f3}
+.gen-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--paper);padding:.55rem 1rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase}
+.gen-head b{font-weight:400;color:#e9c46a}
+.gen-row{display:grid;grid-template-columns:88px minmax(0,1fr);border-top:1px solid var(--rule)}
+.gen-role{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 10px;border-right:1px solid var(--rule);background:var(--cream)}
+.gen-role i{display:block;font-style:normal;margin-top:4px;font-size:.55rem;letter-spacing:.06em;text-transform:none}
+.gen-text{font-family:var(--mono);font-size:.78rem;line-height:2.05;padding:10px 12px;min-height:58px}
+.gen-text .tk{display:inline-block;margin:0 3px 3px 0;padding:0 6px;border:1px solid var(--rule);color:var(--muted);background:linear-gradient(90deg,rgba(77,124,111,.28) 0 var(--p,0%),var(--paper) var(--p,0%));transition:color .2s,border-color .2s}
+.gen-text .tk.done{color:var(--paper);background:var(--c3);border-color:var(--c3)}
+.gen-text .tk.act{border-color:var(--c3);color:var(--navy)}
+.gen-text .tk.out{color:var(--c2);border-color:var(--accent-light,#e8b9a8);background:var(--paper);animation:pop .3s ease}
+.gen-text .tk.out.new{background:var(--c2);color:var(--paper);border-color:var(--c2)}
+.gen-text .tk.first{box-shadow:0 0 0 2px var(--c4)}
+.gen-caret{display:inline-block;width:8px;height:1.05em;vertical-align:-2px;background:var(--c2);animation:genBlink 1s steps(1) infinite}
+@keyframes genBlink{50%{opacity:0}}
+.gen-note{border-top:1px solid var(--rule);padding:8px 12px;font-size:.78rem;color:var(--muted);line-height:1.6}
+.gen-note b{color:var(--navy);font-weight:600}
+@media (max-width:640px){.gen-row{grid-template-columns:minmax(0,1fr)}.gen-role{border-right:0;border-bottom:1px solid var(--rule)}}
 .tl{margin:14px 0 6px}
 .tl-bar{position:relative;display:flex;height:34px;border:1px solid var(--navy);background:var(--paper)}
 .tl-bar>div{height:100%;display:flex;align-items:center;overflow:hidden;transition:width .5s}
@@ -452,6 +470,12 @@ footer span{color:var(--accent)}
     <div class="tl" id="tl">
       <div class="tl-bar"><div class="tl-pre" id="tlPre"><span>Prefill</span></div><div class="tl-dec" id="tlDec"><span>Decode</span></div><div class="tl-head" id="tlHead"></div></div>
       <div class="tl-lab" id="tlLab"></div>
+    </div>
+    <div class="gen" id="gen">
+      <div class="gen-head"><span>Text generation · what the user sees</span><span id="genStat">–</span></div>
+      <div class="gen-row"><div class="gen-role">Prompt<i id="genPreLab">prefill</i></div><div class="gen-text" id="genPrompt"></div></div>
+      <div class="gen-row"><div class="gen-role">Output<i id="genDecLab">decode</i></div><div class="gen-text" id="genOut"></div></div>
+      <div class="gen-note" id="genNote"></div>
     </div>
     <div class="mathblock" id="e2eEq"></div>
     <div id="e2eVars"></div>
@@ -991,7 +1015,63 @@ function hwText(R){
     <div><b>Prefill uses ${(100*Math.min(1,p.tpComp/Math.max(p.tpMem,p.tpComp))).toFixed(0)}% of the compute.</b> Each weight read from ${hwSpec()[0]} is used for ${Sp.toLocaleString()} tokens × ${R.Beff} sequence${R.Beff>1?"s":""}, so the die does ~${(p.preF/p.preB).toPrecision(3)} FLOPs per byte, ${p.preF/p.preB > x.F/x.BW ? "above" : "below"} the ridge of ${(x.F/x.BW).toFixed(0)}.</div>
     <div><b>Decode uses ${(100*Math.min(1,p.avgMem/Math.max(p.avgMem,p.avgComp||1e-30))).toFixed(0)}% of HBM bandwidth.</b> Every step moves ${fG(p.decB)} across the interposer to make ${R.Beff} token${R.Beff>1?"s":""}. At ${(x.BW*x.eta/1e12).toFixed(2)} TB/s effective, that's ${fmtT(p.avgStep)} per step, and the compute units are busy only ${(100*Math.min(1,p.avgComp/Math.max(p.avgMem,p.avgComp))).toFixed(0)}% of the time.</div>
     <div><b>Where the time goes:</b> prefill is ${(100*pf).toFixed(1)}% and decode is ${(100*(1-pf)).toFixed(1)}% of this ${fmtT(p.total)} request. Faster HBM (more stacks, HBM3E) speeds up decode; more TFLOPS mainly speeds up prefill.</div>`;
-  if(!hw.playing){ hw.R=R; drawHW(R,"idle",1,0); $("tlHead").style.left="100%"; $("hwRead").textContent=`prefill ${fmtT(p.ttft)} · decode ${fmtT(p.decTotal)} · total ${fmtT(p.total)}`; }
+  if(!hw.playing){ hw.R=R; drawHW(R,"idle",1,0); genDraw(R,"idle",0); $("tlHead").style.left="100%"; $("hwRead").textContent=`prefill ${fmtT(p.ttft)} · decode ${fmtT(p.decTotal)} · total ${fmtT(p.total)}`; }
+}
+
+// ---------------------------------------------------------------------- text generation view (synced with prefill/decode)
+const GEN_PROMPT="Explain in simple terms why generating text on a GPU is limited by memory bandwidth rather than compute .".split(" ");
+const GEN_OUT="During decode the model writes one token at a time . For every new token it must stream all of the weights and the whole KV cache from HBM , yet it only does about two operations per weight . So the compute units mostly wait on memory , and faster HBM , not more FLOPs , makes the text appear sooner . Batching many users together reuses each weight read and pushes the GPU toward the compute roof .".split(" ");
+const gen={key:"",np:0,no:0,shown:-1,mode:""};
+function genBuild(R){
+  const x=R.x, p=R.perf, Sp=Math.min(x.Sp,x.S), G=p.G||0;
+  const np=GEN_PROMPT.length, no=Math.min(GEN_OUT.length, Math.max(1,G));
+  const key=[Sp,G,x.C,np,no].join("|"); if(gen.key===key) return; gen.key=key; gen.np=np; gen.no=no; gen.shown=-1; gen.mode="";
+  $("genPrompt").innerHTML=GEN_PROMPT.map(w=>`<span class="tk">${w}</span>`).join("");
+  $("genOut").innerHTML="";
+}
+function genDraw(R, phase, f){
+  if(!$("gen")) return;
+  genBuild(R);
+  const x=R.x, p=R.perf, Sp=Math.min(x.Sp,x.S), G=p.G||0, C=Math.max(1,Math.min(x.C||Sp,Sp)), nCh=Math.max(1,Math.ceil(Sp/C));
+  const tks=$("genPrompt").children, np=gen.np, no=gen.no, perChip=G/no, out=$("genOut");
+  const B=R.Beff>1?R.Beff:1;
+  // ---- prompt row: all tokens of a chunk are processed together (parallel); chunks run one after another
+  let chunkNow=nCh;
+  if(phase==="prefill"){ chunkNow=Math.min(nCh-1,Math.floor(f*nCh)); }
+  const local = phase==="prefill" ? (f*nCh - chunkNow) : 1;
+  for(let i=0;i<np;i++){
+    const ch=Math.min(nCh-1,Math.floor(i*nCh/np)), el=tks[i];
+    let pct, cls;
+    if(phase==="idle"){ pct=0; cls=""; }
+    else if(phase!=="prefill" || ch<chunkNow){ pct=100; cls="done"; }
+    else if(ch===chunkNow){ pct=Math.round(100*local); cls="act"; }
+    else { pct=0; cls=""; }
+    el.className="tk"+(cls?" "+cls:""); el.style.setProperty("--p",pct+"%");
+  }
+  // ---- output row: one token per decode step
+  let shown = phase==="decode" ? Math.min(no, Math.floor(f*no)+ (f>0?1:0)) : phase==="done" ? no : 0;
+  if(phase==="prefill" && f>=0.999) shown=1;
+  if(shown!==gen.shown || gen.mode!==phase){
+    if(shown<gen.shown || phase==="idle" || gen.mode==="idle" || gen.mode==="") out.innerHTML="";
+    const have=out.querySelectorAll(".tk").length;
+    const caret=out.querySelector(".gen-caret"); if(caret) caret.remove();
+    out.querySelectorAll(".tk.new").forEach(e=>e.classList.remove("new"));
+    for(let i=have;i<shown;i++){ const s=document.createElement("span"); s.className="tk out new"+(i===0?" first":""); s.textContent=GEN_OUT[i%GEN_OUT.length]; if(i===0) s.title="First token: arrives at the end of prefill (TTFT)"; out.appendChild(s); }
+    if(phase==="decode" || (phase==="prefill" && f>0)){ const c=document.createElement("span"); c.className="gen-caret"; out.appendChild(c); }
+    if(phase==="idle"){ out.innerHTML=`<span style="color:var(--muted)">Press <b>▶ Run request</b> to watch this prompt being read and the answer being written.</span>`; }
+    gen.shown=shown; gen.mode=phase;
+  }
+  // ---- header + note
+  const real = phase==="prefill" ? p.ttft*f : phase==="decode" ? p.ttft+p.decTotal*f : phase==="done" ? p.total : 0;
+  const outTok = phase==="decode" ? Math.round(G*f) : phase==="done" ? G : 0;
+  const tps = p.avgStep>0 ? 1/p.avgStep : (p.decTotal>0&&G>0? G/p.decTotal : 0);
+  $("genStat").innerHTML = phase==="idle" ? `${Sp.toLocaleString()} prompt tok · ${G.toLocaleString()} output tok${B>1?` · ×${B} sequences`:""}`
+    : `${phase==="prefill"?"<b>prefill</b>":phase==="decode"?"<b>decode</b>":"done"} · t = ${fmtT(real)} · ${outTok.toLocaleString()} / ${G.toLocaleString()} out`;
+  $("genPreLab").textContent = nCh>1 ? `prefill · ${nCh} chunks` : "prefill · 1 pass";
+  $("genDecLab").textContent = "decode · 1 tok/step";
+  const chipP = `Each prompt chip stands for ≈${Math.max(1,Math.round(Sp/np)).toLocaleString()} of the ${Sp.toLocaleString()} prompt tokens`;
+  const chipO = perChip>1.05 ? `; each output chip ≈ ${Math.round(perChip).toLocaleString()} decode steps` : "";
+  $("genNote").innerHTML = `<b>Prefill</b> ${nCh>1?`reads the prompt in ${nCh} chunks of C = ${C.toLocaleString()} tokens, every token in a chunk at once`:"reads every prompt token at once in a single pass"}, so nothing appears until the first output token lands at <b>TTFT = ${fmtT(p.ttft)}</b>. <b>Decode</b> then adds one token per step at about <b>${tps>=100?tps.toFixed(0):tps.toPrecision(3)} tokens/s</b>${B>1?` for each of ${B} sequences`:""}, and every step re-reads the weights and KV cache from HBM. ${chipP}${chipO}. Animation time is not to scale; the timeline above shows the real split.`;
 }
 function hwPlay(){
   if(hw.playing){ hw.playing=false; cancelAnimationFrame(hw.raf); $("hwPlay").textContent="▶ Run request"; render(); return; }
@@ -1002,7 +1082,7 @@ function hwPlay(){
     if(el<A1){ phase="prefill"; f=el/A1; head=hw.fp*f; }
     else if(el<A1+A2){ phase="decode"; f=(el-A1)/A2; head=hw.fp+(1-hw.fp)*f; }
     else { phase="done"; f=1; head=1; }
-    drawHW(R,phase,f,dt); $("tlHead").style.left=(100*head)+"%";
+    drawHW(R,phase,f,dt); genDraw(R,phase,f); $("tlHead").style.left=(100*head)+"%";
     const st=hwState(R,phase,f); $("hwRead").textContent=`${st.label} · ${st.tok} · real time ${fmtT(st.clock)}`;
     if(phase!=="done") hw.raf=requestAnimationFrame(frame); else { hw.playing=false; $("hwPlay").textContent="▶ Run again"; }
   };
