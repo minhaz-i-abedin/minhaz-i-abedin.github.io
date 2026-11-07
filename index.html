@@ -84,6 +84,35 @@
   }
   .nav-links a:hover { color: var(--accent); }
 
+  /* ── TOOLS DROPDOWN ── */
+  .nav-dd { position: relative; }
+  .nav-dd::before { content: ''; position: absolute; left: -1rem; right: -1rem; top: 100%; height: 1.2rem; }
+  .dd-toggle {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+  }
+  .dd-toggle::after {
+    content: ''; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-2px); transition: transform 0.2s;
+  }
+  .nav-dd:hover .dd-toggle, .nav-dd:focus-within .dd-toggle, .nav-dd.open .dd-toggle, .dd-toggle.active { color: var(--accent); }
+  .nav-dd:hover .dd-toggle::after, .nav-dd:focus-within .dd-toggle::after, .nav-dd.open .dd-toggle::after { transform: rotate(225deg) translate(-1px,-1px); }
+  .dd-menu {
+    position: absolute; top: calc(100% + 1.2rem); right: -1.2rem; min-width: 16rem;
+    list-style: none; margin: 0; padding: 0.4rem 0;
+    background: var(--paper); border: 1px solid var(--rule); box-shadow: 10px 10px 0 var(--accent-light);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 110;
+  }
+  .nav-dd:hover .dd-menu, .nav-dd:focus-within .dd-menu, .nav-dd.open .dd-menu { opacity: 1; visibility: visible; transform: none; }
+  .nav-links .dd-menu a { display: block; padding: 0.7rem 1.2rem; white-space: nowrap; border-left: 2px solid transparent; transition: all 0.2s; }
+  .nav-links .dd-menu a:hover, .nav-links .dd-menu a.active { color: var(--accent); background: var(--cream); border-left-color: var(--accent); }
+  .dd-menu a small {
+    display: block; margin-top: 0.15rem; font-family: 'Outfit', sans-serif; font-size: 0.74rem;
+    letter-spacing: 0; text-transform: none; color: var(--muted);
+  }
+
   /* ── HERO ── */
   .hero {
     min-height: 100vh;
@@ -654,7 +683,8 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-right { display: none; }
+    .hero-right { padding: 3rem 1.5rem 4rem; }
+    .hero-card { width: 100%; max-width: 360px; box-shadow: 16px 16px 0 var(--accent-light); }
     .research-grid { grid-template-columns: 1fr; }
     .edu-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -663,6 +693,16 @@
     section { padding: 4rem 1.5rem; }
     .hero-left { padding: 3rem 1.5rem; }
     .award-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+  /* ── NAV on narrow screens: swipeable link row; Tools menu anchored under the bar ── */
+  @media (max-width: 900px) {
+    nav { gap: 1.2rem; }
+    .nav-logo { flex-shrink: 0; }
+    .nav-links { overflow-x: auto; min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links > li { flex-shrink: 0; }
+    .nav-dd::before { display: none; }
+    .dd-menu { position: fixed; top: 100%; right: 0.75rem; }
   }
 </style>
 </head>
@@ -679,7 +719,13 @@
     <li><a href="#service">Service</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="photography.html">Photography</a></li>
-    <li><a href="Edu_game.html">Edu_Game</a></li>
+    <li class="nav-dd">
+      <button class="dd-toggle" type="button" aria-haspopup="true" aria-expanded="false">Tools</button>
+      <ul class="dd-menu">
+        <li><a href="Edu_game.html">Edu_Game<small>BEOL interconnect game</small></a></li>
+        <li><a href="ai_hardware_assessment.html">AI Hardware Assessment<small>LLM VRAM &amp; roofline calculator</small></a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
 
@@ -754,7 +800,7 @@
       <div class="stat-grid">
         <div class="stat-item">
           <div class="stat-num">6</div>
-          <div class="stat-label">Selected Patent Apps</div>
+          <div class="stat-label">Patent Apps</div>
         </div>
         <div class="stat-item">
           <div class="stat-num">17</div>
@@ -762,11 +808,11 @@
         </div>
         <div class="stat-item">
           <div class="stat-num">2nm</div>
-          <div class="stat-label">Node Focus</div>
+          <div class="stat-label">GAA / CFET</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">2025</div>
-          <div class="stat-label">Master Inventor</div>
+          <div class="stat-num">3DIC</div>
+          <div class="stat-label">Chiplet AI HW</div>
         </div>
       </div>
       <hr class="stat-divider"/>
@@ -1253,5 +1299,14 @@
   © 2026 Minhaz Ibna Abedin · <span>IBM Research</span> · Semiconductor · AI Hardware · Photonics
 </footer>
 
+<script>
+/* Tools dropdown: tap-to-open for touch screens, close on outside tap / Esc */
+document.querySelectorAll('.nav-dd').forEach(function(dd){
+  var b = dd.querySelector('.dd-toggle');
+  b.addEventListener('click', function(e){ e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+});
+document.addEventListener('click', function(){ document.querySelectorAll('.nav-dd.open').forEach(function(d){ d.classList.remove('open'); d.querySelector('.dd-toggle').setAttribute('aria-expanded','false'); }); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.dispatchEvent(new Event('click')); });
+</script>
 </body>
 </html>
