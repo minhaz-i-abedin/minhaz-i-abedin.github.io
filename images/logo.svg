@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" role="img" aria-label="MA monogram">
+  <title>Minhaz Ibna Abedin</title>
+  <g stroke="#c8401a" stroke-width="2" stroke-linecap="square">
+    <path d="M16 4v5M24 4v5M32 4v5M16 39v5M24 39v5M32 39v5M4 16h5M4 24h5M4 32h5M39 16h5M39 24h5M39 32h5"/>
+  </g>
+  <rect x="9" y="9" width="30" height="30" rx="2" fill="#1a2540"/>
+  <rect x="12" y="12" width="24" height="24" fill="none" stroke="#f5f2ec" stroke-opacity="0.18" stroke-width="0.6"/>
+  <text x="24" y="29.2" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="15" font-weight="600" letter-spacing="0.5" fill="#f5f2ec">MA</text>
+  <rect x="18" y="32" width="12" height="1.6" fill="#c8401a"/>
+</svg>

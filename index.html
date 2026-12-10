@@ -4,6 +4,35 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Minhaz Ibna Abedin | Semiconductor Researcher</title>
+<meta name="description" content="Minhaz Ibna Abedin, Ph.D. — IBM Master Inventor and AI accelerator hardware architect at IBM Research. Research in 2nm nanosheet/CFET DTCO, chiplet-based 3D IC STCO for AI hardware, and RRAM in-memory computing."/>
+<meta name="author" content="Minhaz Ibna Abedin"/>
+<link rel="canonical" href="https://minhaz-i-abedin.github.io/"/>
+<meta property="og:type" content="profile"/>
+<meta property="og:title" content="Minhaz Ibna Abedin | Semiconductor Researcher"/>
+<meta property="og:description" content="IBM Master Inventor · AI accelerator hardware, advanced packaging & 3D IC, RRAM in-memory computing."/>
+<meta property="og:url" content="https://minhaz-i-abedin.github.io/"/>
+<meta name="theme-color" content="#1a2540"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Minhaz Ibna Abedin",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "AI Accelerator Hardware Architect",
+  "worksFor": { "@type": "Organization", "name": "IBM Research" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University at Albany, SUNY" },
+    { "@type": "CollegeOrUniversity", "name": "Chittagong University of Engineering & Technology" }
+  ],
+  "award": ["IBM Master Inventor (2025)", "IBM Technical Excellence Award (2025)"],
+  "knowsAbout": ["DTCO", "STCO", "Nanosheet transistors", "CFET", "3D IC packaging", "Chiplets", "RRAM", "In-memory computing", "AI hardware accelerators"],
+  "email": "mailto:mabedin@ucsc.edu",
+  "url": "https://minhaz-i-abedin.github.io/",
+  "sameAs": ["https://www.ucsc-extension.edu/about/instructors/minhaz-abedin"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="icon" type="image/x-icon" href="favicon.ico"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -65,7 +94,13 @@
     color: var(--accent);
     text-transform: uppercase;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
   }
+  .logo-mark { width: 34px; height: 34px; flex-shrink: 0; transition: transform 0.35s ease; }
+  .nav-logo:hover .logo-mark { transform: rotate(90deg); }
+  .logo-mark text { font-family: 'Cormorant Garamond', Georgia, serif; }
 
   .nav-links {
     display: flex;
@@ -82,7 +117,7 @@
     text-decoration: none;
     transition: color 0.2s;
   }
-  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover, .nav-links a.current { color: var(--accent); }
 
   /* ── TOOLS DROPDOWN ── */
   .nav-dd { position: relative; }
@@ -490,6 +525,122 @@
     font-style: normal;
   }
 
+  .pub-title a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(232,203,191,0.35); transition: color 0.2s, border-color 0.2s; }
+  .pub-title a:hover { color: var(--accent-light); border-bottom-color: var(--accent); }
+
+  /* ── FEATURED PUBLICATIONS (figure cards) ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .feat-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(245,242,236,0.04);
+    border: 1px solid rgba(245,242,236,0.14);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .feat-card:hover, .feat-card:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 var(--accent);
+    border-color: var(--accent-light);
+    outline: none;
+  }
+  .feat-fig {
+    position: relative;
+    background: #fff;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem;
+    overflow: hidden;
+  }
+  .feat-fig img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.45s ease;
+  }
+  .feat-card:hover .feat-fig img { transform: scale(1.04); }
+  .feat-badge {
+    position: absolute;
+    top: 0.8rem; left: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--navy);
+    padding: 0.3rem 0.6rem;
+  }
+  .feat-badge.hot { background: var(--accent); }
+  .feat-body { padding: 1.4rem 1.6rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .feat-venue {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 0.55rem;
+  }
+  .feat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--paper);
+    margin-bottom: 0.7rem;
+  }
+  .feat-caption {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: rgba(245,242,236,0.6);
+    margin-bottom: 1.1rem;
+  }
+  .feat-link {
+    margin-top: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+  .feat-card:hover .feat-link { color: var(--paper); }
+  .feat-credit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: rgba(245,242,236,0.35);
+    margin-bottom: 3.5rem;
+  }
+
+  .sub-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+  .sub-head::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  #publications .sub-head { color: var(--accent-light); }
+  #publications .sub-head::after { background: rgba(245,242,236,0.15); }
+  .awards-list + .sub-head { margin-top: 3.5rem; }
+  .pub-list + .sub-head { margin-top: 3.5rem; }
+  .pub-type.granted { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+  .pat-note { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; margin: 0.2rem 0 0.4rem; }
+  .pat-note a { color: rgba(245,242,236,0.5); text-decoration: none; }
+  .pat-note a:hover { color: var(--accent-light); }
+
   /* ── EXPERIENCE ── */
   .timeline {
     position: relative;
@@ -667,6 +818,7 @@
   }
 
   footer span { color: var(--accent); }
+  .footer-mark { display: block; width: 30px; height: 30px; margin: 0 auto 0.9rem; }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
@@ -693,6 +845,14 @@
     section { padding: 4rem 1.5rem; }
     .hero-left { padding: 3rem 1.5rem; }
     .award-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .nav-logo span { display: none; }
+    .pub-item { grid-template-columns: 1fr; gap: 0.6rem; }
+    .pub-type { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
   /* ── NAV on narrow screens: swipeable link row; Tools menu anchored under the bar ── */
   @media (max-width: 900px) {
@@ -710,7 +870,16 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">M. I. Abedin</a>
+  <a class="nav-logo" href="#" aria-label="Minhaz Ibna Abedin — back to top">
+    <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M16 4v5M24 4v5M32 4v5M16 39v5M24 39v5M32 39v5M4 16h5M4 24h5M4 32h5M39 16h5M39 24h5M39 32h5" stroke="#c8401a" stroke-width="2" stroke-linecap="square"/>
+      <rect x="9" y="9" width="30" height="30" rx="2" fill="#1a2540"/>
+      <rect x="12" y="12" width="24" height="24" fill="none" stroke="#f5f2ec" stroke-opacity="0.18" stroke-width="0.6"/>
+      <text x="24" y="29.2" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="0.5" fill="#f5f2ec">MA</text>
+      <rect x="18" y="32" width="12" height="1.6" fill="#c8401a"/>
+    </svg>
+    <span>M. I. Abedin</span>
+  </a>
   <ul class="nav-links">
     <li><a href="#research">Research</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -799,8 +968,8 @@
       <div class="hero-card-label">Research Profile</div>
       <div class="stat-grid">
         <div class="stat-item">
-          <div class="stat-num">6</div>
-          <div class="stat-label">Patent Apps</div>
+          <div class="stat-num">16</div>
+          <div class="stat-label">U.S. Patent Filings</div>
         </div>
         <div class="stat-item">
           <div class="stat-num">17</div>
@@ -915,7 +1084,7 @@
         <div class="tl-date">2022 — Present</div>
         <div class="tl-title">Advanced Packaging Manufacturing Research</div>
         <div class="tl-org">IBM Research</div>
-        <p class="tl-desc">Defined IBM's advanced packaging roadmap with scaling trends; evaluated bump pitch, interconnect scaling, and package-level signal and power integrity for silicon interposer technology.</p>
+        <p class="tl-desc">Defined IBM's advanced packaging roadmap with scaling trends; evaluated bump pitch, interconnect scaling, and package-level signal and power integrity for silicon interposer technology; co-optimized packaging trade-offs across performance, area, and manufacturability.</p>
       </div>
       <div class="timeline-item">
         <div class="tl-date">2022 — Present</div>
@@ -933,7 +1102,7 @@
         <div class="tl-date">2020 — 2021</div>
         <div class="tl-title">COVID-19 Prediction with RRAM Neuromorphic Hardware; 1T1R Peripheral Circuits</div>
         <div class="tl-org">University at Albany · College of Nanotechnology, Science, and Engineering</div>
-        <p class="tl-desc">Trained ANN and SNN models (6-bit quantization) on biosensor data and demonstrated inference on an 8×8 CMOS-integrated RRAM array. Also built a Verilog model of multilevel RRAM and designed peripheral circuits (level shifters, analog MUX) for 64×64 1T1R in-memory computation arrays in 65nm.</p>
+        <p class="tl-desc">Trained ANN and SNN models (6-bit quantization) on biosensor data and demonstrated inference on an 8×8 CMOS-integrated RRAM array (advisors: J. Plank, UTK; N. Cady). Also built a Verilog model of multilevel RRAM and designed peripheral circuits (level shifters, analog MUX) for 64×64 1T1R in-memory computation arrays in 65nm (advisors: Y. Cao, J. Seo, ASU; J. Kulkarni, UT Austin; D. Kudithipudi, UTSA; G. Rose, UTK; N. Cady).</p>
       </div>
       <div class="timeline-item">
         <div class="tl-date">2018 — 2020</div>
@@ -959,6 +1128,61 @@
       <h2 class="section-title">Selected Publications</h2>
       <div class="section-rule"></div>
     </div>
+
+    <h3 class="sub-head">Featured Work</h3>
+    <div class="feat-grid" style="margin-top:1.5rem;">
+      <a class="feat-card" href="https://doi.org/10.1109/MWSCAS67364.2026.11680975" target="_blank" rel="noopener">
+        <div class="feat-fig">
+          <span class="feat-badge">Silicon-proven</span>
+          <img src="images/pub_4kb_rram_chip.webp" width="703" height="793" loading="lazy" alt="Photo of the fabricated RRAM test chip wire-bonded inside a ceramic package"/>
+        </div>
+        <div class="feat-body">
+          <div class="feat-venue">IEEE MWSCAS · 2026</div>
+          <h3 class="feat-title">Silicon-Proven 4Kb RRAM Array Design in 65nm CMOS</h3>
+          <p class="feat-caption">A 64×64 1T1R RRAM array with on-chip row and column decoders, level shifters and an analog mux, fabricated at NY CREATES and wire-bonded for testing.</p>
+          <span class="feat-link">Read paper →</span>
+        </div>
+      </a>
+      <a class="feat-card" href="https://doi.org/10.1038/s41598-023-42214-x" target="_blank" rel="noopener">
+        <div class="feat-fig">
+          <span class="feat-badge">Open access</span>
+          <img src="images/pub_nature_rram_benchmark.webp" width="1200" height="755" loading="lazy" alt="Diagram comparing von Neumann and in-memory computing, mapping a neural network onto an RRAM crossbar of 1T1R cells"/>
+        </div>
+        <div class="feat-body">
+          <div class="feat-venue">Nature Scientific Reports · 2023</div>
+          <h3 class="feat-title">Material to System-Level Benchmarking of CMOS-Integrated RRAM</h3>
+          <p class="feat-caption">Ultra-fast (down to 300 ps) switching in TaOx and HfOx RRAM on 65nm CMOS, benchmarked from device physics up to on-chip learning accuracy.</p>
+          <span class="feat-link">Read paper →</span>
+        </div>
+      </a>
+      <a class="feat-card" href="https://doi.org/10.1109/JXCDC.2022.3210509" target="_blank" rel="noopener">
+        <div class="feat-fig">
+          <span class="feat-badge">Open access</span>
+          <img src="images/pub_mrpipa_tem.webp" width="543" height="526" loading="lazy" alt="Transmission electron micrograph of an HfOx RRAM device stacked above a 65nm transistor"/>
+        </div>
+        <div class="feat-body">
+          <div class="feat-venue">IEEE JXCDC · 2022</div>
+          <h3 class="feat-title">MR-PIPA: Multilevel HfOx RRAM Processing-In-Pixel Accelerator</h3>
+          <p class="feat-caption">TEM of the TiN/Ti/HfO₂/TiN RRAM on a 65nm nFET — the 2-bit storage cell behind an in-sensor CNN accelerator reaching ~1.89 TOp/s/W and cutting data-movement energy by ~84%.</p>
+          <span class="feat-link">Read paper →</span>
+        </div>
+      </a>
+      <a class="feat-card" href="https://doi.org/10.1039/d1lc00369k" target="_blank" rel="noopener">
+        <div class="feat-fig">
+          <span class="feat-badge hot">RSC Hot Article</span>
+          <img src="images/pub_labonachip_microfluidics.webp" width="1200" height="810" loading="lazy" alt="Microfluidic card design, fabricated card, and microscope and SEM images of a photonic chip integrated in the card"/>
+        </div>
+        <div class="feat-body">
+          <div class="feat-venue">Lab on a Chip · 2021</div>
+          <h3 class="feat-title">Disposable Photonics for Cost-Effective COVID-19 Antibody Testing</h3>
+          <p class="feat-caption">A passive polymer microfluidic card that wicks a sample across a silicon-nitride ring-resonator chip for low-cost clinical bioassays. Equal-contribution first author.</p>
+          <span class="feat-link">Read paper →</span>
+        </div>
+      </a>
+    </div>
+    <p class="feat-credit">Figures reproduced from the publications above.</p>
+
+    <h3 class="sub-head">Journals &amp; Conferences</h3>
     <div class="pub-list">
       <div class="pub-item">
         <span class="pub-type">Journal</span>
@@ -970,7 +1194,7 @@
       <div class="pub-item">
         <span class="pub-type">Journal</span>
         <div>
-          <p class="pub-title">Material to system-level benchmarking of CMOS-integrated RRAM with ultra-fast switching for low power on-chip learning</p>
+          <p class="pub-title"><a href="https://doi.org/10.1038/s41598-023-42214-x" target="_blank" rel="noopener">Material to system-level benchmarking of CMOS-integrated RRAM with ultra-fast switching for low power on-chip learning</a></p>
           <p class="pub-venue"><em>Nature Scientific Reports</em>, 13, 14963, 2023 · M. Abedin, N. Gong, K. Beckmann, M. Liehr et al.</p>
         </div>
       </div>
@@ -984,21 +1208,21 @@
       <div class="pub-item">
         <span class="pub-type">Journal</span>
         <div>
-          <p class="pub-title">MR-PIPA: An Integrated Multi-level RRAM (HfOx) based Processing-In-Pixel Accelerator</p>
+          <p class="pub-title"><a href="https://doi.org/10.1109/JXCDC.2022.3210509" target="_blank" rel="noopener">MR-PIPA: An Integrated Multi-level RRAM (HfOx) based Processing-In-Pixel Accelerator</a></p>
           <p class="pub-venue"><em>IEEE J. Exploratory Solid-State Computational Devices and Circuits</em>, 2022 · M. Abedin, A. Roohi, N. Cady, S. Angizi</p>
         </div>
       </div>
       <div class="pub-item">
         <span class="pub-type">Journal</span>
         <div>
-          <p class="pub-title">Disposable photonics for cost-effective clinical bioassays: application to COVID-19 antibody testing</p>
+          <p class="pub-title"><a href="https://doi.org/10.1039/d1lc00369k" target="_blank" rel="noopener">Disposable photonics for cost-effective clinical bioassays: application to COVID-19 antibody testing</a></p>
           <p class="pub-venue"><em>Lab on a Chip</em>, 21(15):2913–2921, 2021 · RSC Hot Article · equal-contribution first author · J.S. Cognetti, D.J. Steiner, M. Abedin et al.</p>
         </div>
       </div>
       <div class="pub-item">
         <span class="pub-type">Conference</span>
         <div>
-          <p class="pub-title">Silicon-Proven 4Kb RRAM Array Design in 65nm CMOS Technology Node</p>
+          <p class="pub-title"><a href="https://doi.org/10.1109/MWSCAS67364.2026.11680975" target="_blank" rel="noopener">Silicon-Proven 4Kb RRAM Array Design in 65nm CMOS Technology Node</a></p>
           <p class="pub-venue"><em>IEEE MWSCAS</em>, 2026 · M. Abedin, J. Solanki, M. Liehr, K. Beckmann, N. Cady</p>
         </div>
       </div>
@@ -1037,46 +1261,160 @@
           <p class="pub-venue">Detecting temporal correlation on HfO2 RRAM (<em>MDTS</em> 2022) · Analog NVM synapse on TaOx RRAM (<em>ICONS</em> 2022) · Switching metrics for HfO2 RRAM on 300 mm (<em>IMW</em> 2021) · Photonic sensors for COVID-19 (<em>SPIE</em> 11951, 2022) · Lin-Log active pixel (<em>ICTP</em> 2015) · Graphene quantum-capacitance DNA sensing (<em>ICEEICT</em> 2015) · MEMS vibration acquisition (<em>ICEEICT</em> 2014)</p>
         </div>
       </div>
+    </div>
+
+    <h3 class="sub-head">Patents · 16 U.S. filings, 2 granted</h3>
+    <p class="pat-note"><a href="https://patents.justia.com/inventor/minhaz-abedin" target="_blank" rel="noopener">Full listing on Justia Patents →</a></p>
+    <div class="pub-list">
       <div class="pub-item">
-        <span class="pub-type">Patent</span>
-        <div>
-          <p class="pub-title">Epitaxial Region Contact Structure</p>
-          <p class="pub-venue">U.S. Patent Application 20260059797 · Feb 26, 2026 · M. Abedin, S. Khan, M. Hasanuzzaman, M. A. M. Rabie, R. Xie, O. Gluschenkov, U. Bajpai</p>
-        </div>
-      </div>
-      <div class="pub-item">
-        <span class="pub-type">Patent</span>
-        <div>
-          <p class="pub-title">Hybrid Dielectric Bar</p>
-          <p class="pub-venue">U.S. Patent Application 20250380472 · Dec 11, 2025 · M. Abedin, R. Xie, C. Zhang, O. Gluschenkov</p>
-        </div>
-      </div>
-      <div class="pub-item">
-        <span class="pub-type">Patent</span>
+        <span class="pub-type granted">Granted</span>
         <div>
           <p class="pub-title">Frontside-to-Backside Power Via Structure with Fork Sheet Transistor</p>
-          <p class="pub-venue">U.S. Patent Application 20250372518 · Dec 4, 2025 · M. Abedin, R. Xie, J. Zhang, K. Choi</p>
+          <p class="pub-venue">U.S. Patent 12,805,295 · granted Nov 17, 2026 · M. Abedin, R. Xie, J. Zhang, K. Choi</p>
         </div>
       </div>
       <div class="pub-item">
-        <span class="pub-type">Patent</span>
+        <span class="pub-type granted">Granted</span>
         <div>
           <p class="pub-title">Source/Drain Extension with Spacer Layers</p>
-          <p class="pub-venue">U.S. Patent Application 20250204002 · Jun 19, 2025 · M. Abedin, R. Xie, T. Li, J. Frougier, M. Hasanuzzaman</p>
+          <p class="pub-venue">U.S. Patent 12,677,465 · granted Jul 7, 2026 · M. Abedin, R. Xie, T. Li, J. Frougier, M. Hasanuzzaman</p>
         </div>
       </div>
       <div class="pub-item">
-        <span class="pub-type">Patent</span>
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Semiconductor Device with Direct Backside Contact</p>
+          <p class="pub-venue">U.S. 20260381039 · Nov 26, 2026 · M. Abedin, M. Kumar, X. Yang, R. Vega, O. Gluschenkov, L. A. Clevenger, R. Ramachandran, R. Xie</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Embedded Interconnects in Semiconductor Structures</p>
+          <p class="pub-venue">U.S. 20260353776 · Nov 5, 2026 · K. Mashooq, S. Khan, M. Abedin, A. Shadman, S. N. Chowdhury</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Self-Aligned Direct Backside Contact Under-Strap</p>
+          <p class="pub-venue">U.S. 20260333851 · Oct 22, 2026 · R. Vega, M. Abedin, M. Kumar, X. Yang, R. Ramachandran</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Placeholder and Its Height Variation Control</p>
+          <p class="pub-venue">U.S. 20260255656 · Aug 27, 2026 · K. Rudra, R. Xie, T. Nguyen, S. Reboh, T. Li, M. Abedin, K. Choi, R. Ramachandran</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Self-Aligned Backside Contacts in a Semiconductor Device</p>
+          <p class="pub-venue">U.S. 20260173483 · Jun 18, 2026 · M. Abedin, R. Xie, X. Yang, M. Kumar, R. Ramachandran, K. Choi</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Fork Sheet Device</p>
+          <p class="pub-venue">U.S. 20260150340 · May 28, 2026 · M. Abedin, S. K. Matham, R. Xie, R. Vega, K. Choi, R. Ramachandran</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Direct Backside Contact with Double Etch Stop Layer</p>
+          <p class="pub-venue">U.S. 20260150599 · May 28, 2026 · X. Yang, M. Kumar, R. Vega, M. Abedin, R. Xie, H. Zhou, R. Ramachandran</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Semiconductor Device and Method of Fabrication Thereof (Backside Partial Diffusion Break)</p>
+          <p class="pub-venue">U.S. 20260150338 · May 28, 2026 · R. Vega, M. Abedin, M. Kumar, X. Yang, R. Ramachandran</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Epitaxial Region Contact Structure</p>
+          <p class="pub-venue">U.S. 20260059797 · Feb 26, 2026 · M. Abedin, S. Khan, M. Hasanuzzaman, M. A. M. Rabie, R. Xie, O. Gluschenkov, U. Bajpai</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Metal-Insulator-Metal Capacitor Structure with Reduced Lateral Area</p>
+          <p class="pub-venue">U.S. 20260032932 · Jan 29, 2026 · M. Abedin, Y. Mignot, L. Cheng, L. A. Clevenger</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Hybrid Dielectric Bar</p>
+          <p class="pub-venue">U.S. 20250380472 · Dec 11, 2025 · M. Abedin, R. Xie, C. Zhang, O. Gluschenkov</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
+        <div>
+          <p class="pub-title">Semiconductor Device with Wrap-Around Contact Having Non-Uniform Thickness</p>
+          <p class="pub-venue">U.S. 20250194212 · Jun 12, 2025 · M. Abedin, T. Li, R. Xie, O. Gluschenkov</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Patent App.</span>
         <div>
           <p class="pub-title">Backside Gate Contact and Backside Cross-Couple Connect</p>
-          <p class="pub-venue">U.S. Patent Application 20250194153 · Jun 12, 2025 · R. Xie, C. Park, J. Frougier, J. Li, M. G. Sung, M. Abedin</p>
+          <p class="pub-venue">U.S. 20250194153 · Jun 12, 2025 · R. Xie, C. Park, J. Frougier, J. Li, M. G. Sung, M. Abedin</p>
         </div>
       </div>
       <div class="pub-item">
-        <span class="pub-type">Patent</span>
+        <span class="pub-type">Patent App.</span>
         <div>
           <p class="pub-title">Diagnostic Photonic Biosensor Methods, Apparatus, and System</p>
-          <p class="pub-venue">U.S. Patent Application 20240001358 · Jan 4, 2024 · R. F. Jakubowicz, H. Warren, B. Miller et al., M. Abedin, N. Tokranova</p>
+          <p class="pub-venue">U.S. 20240001358 · Jan 4, 2024 · R. F. Jakubowicz, H. Warren, B. Miller et al., M. Abedin, N. Tokranova</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-head">Selected Presentations</h3>
+    <div class="pub-list">
+      <div class="pub-item">
+        <span class="pub-type">Talk</span>
+        <div>
+          <p class="pub-title">Predicting COVID-19 Infection Using a Combination of RRAM-enabled Neuromorphic Hardware and Multiplexed Antibody Testing</p>
+          <p class="pub-venue"><em>Albany Nanotech Symposium</em>, 2021 · Most Popular Talk, 2nd Place · M. Abedin, C. Rizzo, M. Liehr et al.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Talk</span>
+        <div>
+          <p class="pub-title">Hybrid In-Memory Computing Architecture for Robust DNN Acceleration</p>
+          <p class="pub-venue"><em>IBM/IEEE AI Compute Symposium</em>, 2021 · G. Krishnan, Z. Wang, I. Yeo, M. Abedin et al.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Talk</span>
+        <div>
+          <p class="pub-title">Quaternary HfOx RRAM based DNA Base-Pair Matching for Accelerating Genome Analysis</p>
+          <p class="pub-venue"><em>New York American Physical Society Symposium</em>, 2021 · M. Abedin, M. Liehr, N. Cady</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Talk</span>
+        <div>
+          <p class="pub-title">Development of Capillary-based Passive Microfluidics for Lab-On-A-Chip Applications</p>
+          <p class="pub-venue"><em>CNSE Student Research Symposium</em>, 2019 · M. Abedin, A. Dhall, N. Tokranova et al.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <span class="pub-type">Talk</span>
+        <div>
+          <p class="pub-title">Integration of Cyclic Olefin Copolymer Microfluidics and Silicon-Based Sensors for Lab-On-A-Chip Applications</p>
+          <p class="pub-venue"><em>IEEE Albany Nanotechnology Symposium (ANTS)</em>, 2018 · M. Abedin, N. Tokranova, R. Jakubowicz, B. Miller, N. Cady</p>
         </div>
       </div>
     </div>
@@ -1088,7 +1426,7 @@
   <div class="section-inner">
     <div class="section-header">
       <span class="section-num">04</span>
-      <h2 class="section-title">Honors & Awards</h2>
+      <h2 class="section-title">Honors, Awards &amp; Funding</h2>
       <div class="section-rule"></div>
     </div>
     <div class="awards-list">
@@ -1107,31 +1445,10 @@
         </div>
       </div>
       <div class="award-item">
-        <div class="award-year">2025</div>
-        <div class="award-content">
-          <h3>IEEE EDS Summer School Award</h3>
-          <p>Co-wrote and won funding for an IEEE EDS Summer School on Semiconductor and Quantum, supporting a multi-day event for students and professionals.</p>
-        </div>
-      </div>
-      <div class="award-item">
-        <div class="award-year">2024</div>
-        <div class="award-content">
-          <h3>Technical Lead — SUNY-IBM Research Project</h3>
-          <p>Led a SUNY-IBM research alliance project on RRAM for AI applications, focused on CMOS-compatible materials, 300mm fabrication, and mentoring PhD students.</p>
-        </div>
-      </div>
-      <div class="award-item">
         <div class="award-year">2023</div>
         <div class="award-content">
           <h3>IBM Leadership Acceleration Program (LEAP)</h3>
           <p>Selected by IBM senior managers for leadership potential demonstrated through planning, execution, and mentoring of early-career engineers.</p>
-        </div>
-      </div>
-      <div class="award-item">
-        <div class="award-year">2021</div>
-        <div class="award-content">
-          <h3>2nd Prize — Hyperspace Challenge</h3>
-          <p>Helped secure $15,000 for a neuromorphic-space proposal through the U.S. Space Force and Air Force Research Lab innovation challenge.</p>
         </div>
       </div>
       <div class="award-item">
@@ -1153,6 +1470,37 @@
         <div class="award-content">
           <h3>Most Popular Talk, 2nd Place — Albany Nanotech Symposium</h3>
           <p>Presentation on RRAM-enabled neuromorphic hardware and multiplexed antibody testing.</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub-head">Research Funding</h3>
+    <div class="awards-list">
+      <div class="award-item">
+        <div class="award-year">2026–27</div>
+        <div class="award-content">
+          <h3>Co-PI — MIT-IBM Computing Research Lab Project</h3>
+          <p>Software–hardware co-design project with the MIT-IBM Computing Research Lab (proposal under review).</p>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-year">2025</div>
+        <div class="award-content">
+          <h3>IEEE EDS Summer School Award</h3>
+          <p>Co-wrote and won funding for an IEEE EDS Summer School on Semiconductor and Quantum, supporting a multi-day event for students and professionals.</p>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-year">2024</div>
+        <div class="award-content">
+          <h3>Technical Lead — SUNY-IBM Research Project</h3>
+          <p>Led a SUNY-IBM research alliance project on RRAM for AI applications, focused on CMOS-compatible materials, 300mm fabrication, and mentoring PhD students.</p>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-year">2021</div>
+        <div class="award-content">
+          <h3>2nd Prize — Hyperspace Challenge</h3>
+          <p>Helped secure $15,000 for a neuromorphic-space proposal through the U.S. Space Force and Air Force Research Lab innovation challenge.</p>
         </div>
       </div>
     </div>
@@ -1290,12 +1638,12 @@
           </div>
         </div>
       </div>
-      </div>
     </div>
   </div>
 </section>
 
 <footer>
+  <svg class="logo-mark footer-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4v5M24 4v5M32 4v5M16 39v5M24 39v5M32 39v5M4 16h5M4 24h5M4 32h5M39 16h5M39 24h5M39 32h5" stroke="#c8401a" stroke-width="2" stroke-linecap="square"/><rect x="9" y="9" width="30" height="30" rx="2" fill="#f5f2ec"/><text x="24" y="29.2" text-anchor="middle" font-size="15" font-weight="600" fill="#1a2540">MA</text><rect x="18" y="32" width="12" height="1.6" fill="#c8401a"/></svg>
   © 2026 Minhaz Ibna Abedin · <span>IBM Research</span> · Semiconductor · AI Hardware · Photonics
 </footer>
 
@@ -1307,6 +1655,22 @@ document.querySelectorAll('.nav-dd').forEach(function(dd){
 });
 document.addEventListener('click', function(){ document.querySelectorAll('.nav-dd.open').forEach(function(d){ d.classList.remove('open'); d.querySelector('.dd-toggle').setAttribute('aria-expanded','false'); }); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.dispatchEvent(new Event('click')); });
+
+/* Highlight the nav link for the section in view */
+(function(){
+  var links = {};
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting && links[en.target.id]) {
+        Object.keys(links).forEach(function(k){ links[k].classList.remove('current'); });
+        links[en.target.id].classList.add('current');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+})();
 </script>
 </body>
 </html>
